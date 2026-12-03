@@ -183,6 +183,10 @@ const isBlog = !isAbout;
     transform: translate(-2px, -2px);
   }
 
+  .overlay a.active:hover {
+    color: var(--ink);
+  }
+
   .desktop-menu {
     display: none;
   }
@@ -215,6 +219,10 @@ const isBlog = !isAbout;
       font-size: 0.9rem;
       padding: 6px 15px;
       border-radius: 4px;
+    }
+
+    .desktop-menu a.ascii-btn.active:hover {
+      color: var(--ink);
     }
   }
 </style>

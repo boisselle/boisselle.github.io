@@ -124,16 +124,16 @@ a:link,
 a:visited {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--primary);
+  text-decoration-color: var(--ink);
   text-underline-offset: 4px;
   text-decoration-thickness: 2px;
-  transition: color 0.14s ease, text-decoration-color 0.14s ease, text-decoration-thickness 0.14s ease;
+  transition: color 0.14s ease, text-decoration-thickness 0.14s ease;
 }
 
 a:hover,
 a:active {
   color: var(--primary);
-  text-decoration-color: var(--secondary);
+  text-decoration-color: var(--ink);
   text-decoration-thickness: 3px;
 }
 
@@ -153,7 +153,7 @@ h2 {
   line-height: 1.15;
   margin: 2rem 0 0.75rem;
   color: var(--ink);
-  border-bottom: 2px solid var(--secondary);
+  border-bottom: 2px solid var(--ink);
   padding-bottom: 0.2rem;
   display: inline-block;
 }
@@ -172,7 +172,7 @@ main p {
 }
 
 main em {
-  color: var(--secondary);
+  color: inherit;
   font-style: italic;
 }
 
