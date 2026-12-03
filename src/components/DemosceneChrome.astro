@@ -18,7 +18,11 @@
   <div class="bottom-banner-wrap">
     <div class="bottom-banner box-glow">
       <div class="banner-tag" aria-hidden="true">
-        ╔═[BOISSELLE]═╗
+        <div class="banner-tag-lines">
+          <span>made with</span>
+          <span>in sf</span>
+        </div>
+        <span class="crystal-ball">🔮</span>
       </div>
       <canvas id="sine-scroller-canvas" aria-hidden="true"></canvas>
       <div class="banner-divider" aria-hidden="true"></div>
@@ -280,20 +284,39 @@
 
   .banner-tag {
     font-family: "Fira Code", monospace;
-    font-size: 0.7rem;
-    line-height: 1.25rem;
+    font-size: 0.62rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
     white-space: nowrap;
-    color: #ff2e88;
+    color: #f5e100;
     border-right: 2px solid rgba(246, 243, 236, 0.28);
     padding-right: 0.65rem;
     display: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .banner-tag-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    line-height: 1.2;
+  }
+
+  .crystal-ball {
+    font-size: 1.35rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
   }
 
   .banner-divider {
     flex: 0 0 auto;
     width: 2px;
-    height: 1.25rem;
+    height: 1.65rem;
     background: rgba(246, 243, 236, 0.28);
   }
 
@@ -355,7 +378,7 @@
 
   @media (min-width: 636px) {
     .banner-tag {
-      display: block;
+      display: flex;
     }
   }
 </style>
