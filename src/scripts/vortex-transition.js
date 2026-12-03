@@ -24,6 +24,12 @@ let vh = 0;
 let activeRaf = 0;
 let transitionActive = false;
 let safetyTimer = 0;
+let vortexDir = 1; // 1 = clockwise (into post/about), -1 = counter-clockwise (returning to main page)
+
+function normalizePath(url) {
+  const path = url?.pathname || '/';
+  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+}
 
 // Ambient core sparks only drawn while a transition is active
 const coreSparks = Array.from({ length: 34 }, (_, i) => ({
@@ -170,7 +176,7 @@ function extractVisibleCharacters() {
         delayOut: distNorm * 0.08 + Math.random() * 0.12,
         delayIn: (1 - distNorm) * 0.07 + Math.random() * 0.13,
         swirlTurns: 2.3 + Math.random() * 2.2,
-        dir: 1, // Unified clockwise whirlpool direction with chaotic turbulence
+        dir: vortexDir, // Reverses direction when returning to the main page
         chaosFreq: 5.5 + Math.random() * 8.0,
         chaosPhase: Math.random() * Math.PI * 2,
         chaosAmp: 14 + Math.random() * 34,
@@ -205,11 +211,11 @@ function drawVortexCore(cx, cy, power, elapsedSec) {
   ctx.lineWidth = 1.6;
   for (let arm = 0; arm < arms; arm++) {
     ctx.beginPath();
-    const baseAngle = (arm * Math.PI * 2) / arms + elapsedSec * 5.2;
+    const baseAngle = (arm * Math.PI * 2) / arms + vortexDir * elapsedSec * 5.2;
     for (let step = 0; step <= 28; step++) {
       const f = step / 28;
       const r = 6 + Math.pow(f, 1.35) * maxArmRadius;
-      const theta = baseAngle + f * 3.8;
+      const theta = baseAngle + vortexDir * f * 3.8;
       const px = cx + Math.cos(theta) * r;
       const py = cy + Math.sin(theta) * r;
       if (step === 0) ctx.moveTo(px, py);
@@ -223,7 +229,7 @@ function drawVortexCore(cx, cy, power, elapsedSec) {
   // Rotating dashed singularity reticle
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.rotate(-elapsedSec * 3.6);
+  ctx.rotate(-vortexDir * elapsedSec * 3.6);
   ctx.beginPath();
   ctx.setLineDash([6, 6]);
   ctx.arc(0, 0, 22 + power * 28, 0, Math.PI * 2);
@@ -239,10 +245,10 @@ function drawVortexCore(cx, cy, power, elapsedSec) {
   for (let i = 0; i < coreSparks.length; i++) {
     const s = coreSparks[i];
     const orbitR = (10 + s.radiusNorm * maxArmRadius * 0.72) * (0.45 + 0.55 * power);
-    const ang = s.angle + elapsedSec * s.speed + (2.4 / (s.radiusNorm + 0.25));
+    const ang = s.angle + vortexDir * (elapsedSec * s.speed + (2.4 / (s.radiusNorm + 0.25)));
     const sx = cx + Math.cos(ang) * orbitR;
     const sy = cy + Math.sin(ang) * orbitR;
-    const rot = ang + elapsedSec * s.spin;
+    const rot = ang + vortexDir * elapsedSec * s.spin;
     const sc = 0.55 + power * 0.65;
     const cos = Math.cos(rot) * sc * dpr;
     const sin = Math.sin(rot) * sc * dpr;
@@ -469,6 +475,10 @@ export function initVortexTransitions(canvasEl) {
 
   // 1. Intercept Astro's route preparation: swirl characters IN while fetching next page in parallel
   document.addEventListener('astro:before-preparation', (ev) => {
+    const fromPath = normalizePath(ev.from);
+    const toPath = normalizePath(ev.to);
+    vortexDir = fromPath !== '/' && toPath === '/' ? -1 : 1;
+
     const origLoader = ev.loader;
     ev.loader = async () => {
       const swirlPromise = startSwirlOut(ev.signal);
