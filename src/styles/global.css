@@ -2,9 +2,10 @@
   --primary: #FF1E7A;
   --secondary: #2563EB;
   --accent: #FF6B00;
-  --bg-void: #F6F3EC;
-  --panel-bg: #EAE4D7;
-  --panel-sub: #E2DAC9;
+  --bg-void: #CFE0F5;
+  --bg-light: #F4F9FF;
+  --panel-bg: #BCD3EE;
+  --panel-sub: #AAC6E8;
   --ink: #18181B;
   --ink-muted: #3F3F46;
   --glow: rgba(255, 30, 122, 0.25);
@@ -37,7 +38,7 @@ body {
   padding: 16px 2.5rem 4.25rem 2.5rem;
   line-height: 1.65;
   font-size: 0.96rem;
-  background-color: var(--bg-void);
+  background-color: transparent;
   color: var(--ink);
 }
 
@@ -105,7 +106,7 @@ a.ascii-btn:visited {
 a.ascii-btn.active:link,
 a.ascii-btn.active:visited {
   background: var(--secondary);
-  color: var(--bg-void);
+  color: var(--bg-light);
   border-color: var(--ink);
   box-shadow: 3px 3px 0px var(--primary);
   font-weight: 700;
@@ -116,7 +117,7 @@ a.ascii-btn.active:visited {
   a.ascii-btn:hover,
   a.ascii-btn.active:hover {
     background: var(--primary);
-    color: var(--bg-void);
+    color: var(--bg-light);
     border-color: var(--ink);
     box-shadow: 4px 4px 0px var(--secondary);
     transform: translate(-1px, -1px);
