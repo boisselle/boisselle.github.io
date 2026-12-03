@@ -99,7 +99,7 @@ a.ascii-btn:visited {
 a.ascii-btn.active:link,
 a.ascii-btn.active:visited {
   background: var(--secondary);
-  color: #ffffff;
+  color: var(--bg-void);
   border-color: var(--ink);
   box-shadow: 3px 3px 0px var(--primary);
   font-weight: 700;
@@ -109,7 +109,7 @@ a.ascii-btn.active:visited {
 a.ascii-btn:hover,
 a.ascii-btn.active:hover {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--bg-void);
   border-color: var(--ink);
   box-shadow: 4px 4px 0px var(--secondary);
   transform: translate(-1px, -1px);

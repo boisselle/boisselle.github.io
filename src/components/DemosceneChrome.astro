@@ -21,6 +21,7 @@
         ╔═[BOISSELLE]═╗
       </div>
       <canvas id="sine-scroller-canvas" aria-hidden="true"></canvas>
+      <div class="banner-divider" aria-hidden="true"></div>
       <button
         id="chiptune-toggle-btn"
         type="button"
@@ -280,12 +281,20 @@
   .banner-tag {
     font-family: "Fira Code", monospace;
     font-size: 0.7rem;
+    line-height: 1.25rem;
     font-weight: 700;
     white-space: nowrap;
     color: #ff2e88;
     border-right: 2px solid rgba(246, 243, 236, 0.28);
     padding-right: 0.65rem;
     display: none;
+  }
+
+  .banner-divider {
+    flex: 0 0 auto;
+    width: 2px;
+    height: 1.25rem;
+    background: rgba(246, 243, 236, 0.28);
   }
 
   #sine-scroller-canvas {
@@ -303,22 +312,23 @@
     padding: 0.36rem 0.7rem;
     border-radius: 4px;
     white-space: nowrap;
-    background: var(--bg-void);
-    color: var(--ink);
+    background: #2a2a30;
+    color: #f5e100;
     border: none;
     box-shadow: 3px 3px 0px var(--secondary);
   }
 
-  .chiptune-btn:hover {
+  .chiptune-btn:hover,
+  .chiptune-btn.active:hover {
     background: var(--primary);
-    color: #ffffff;
+    color: var(--bg-void);
     border: none;
     box-shadow: 4px 4px 0px var(--secondary);
   }
 
   .chiptune-btn.active {
     background: var(--secondary);
-    color: #ffffff;
+    color: var(--bg-void);
     border: none;
     box-shadow: 3px 3px 0px var(--primary);
   }
@@ -330,14 +340,14 @@
   @keyframes chiptunePulse {
     0%,
     100% {
-      background: var(--bg-void);
-      color: var(--ink);
+      background: #2a2a30;
+      color: #f5e100;
       box-shadow: 3px 3px 0px var(--secondary);
       transform: translate(0, 0);
     }
     45% {
       background: var(--primary);
-      color: #ffffff;
+      color: var(--bg-void);
       box-shadow: 4px 4px 0px var(--accent);
       transform: translate(-1px, -1px);
     }
