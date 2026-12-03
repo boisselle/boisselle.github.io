@@ -26,9 +26,9 @@
         type="button"
         class="ascii-btn chiptune-btn"
         aria-pressed="false"
-        title="Toggle 140 BPM Chiptune Synthesizer"
+        title="Toggle Live 140 BPM Synth Music"
       >
-        <span id="chiptune-label">[♪ CHIPTUNE: OFF]</span>
+        <span id="chiptune-label">[♪ MUSIC: OFF]</span>
       </button>
     </div>
   </div>
@@ -39,7 +39,7 @@
   import { initVortexTransitions } from "../scripts/vortex-transition.js";
 
   const SCROLLER_TEXT =
-    "   *** BOISSELLE // GRAPHICS PROGRAMMING & AGENTS ***   3D // SHADERS // GAMES // SIMULATIONS // WORLD-BUILDING ***   STABLE DIFFUSION // VLMS // SPATIAL WEB // BLENDER ***  TAP [♪ CHIPTUNE] FOR LIVE 140 BPM SYNTH AUDIO ***   ";
+    "   *** BOISSELLE // GRAPHICS PROGRAMMING & AGENTS ***   3D // SHADERS // GAMES // SIMULATIONS // WORLD-BUILDING ***   STABLE DIFFUSION // VLMS // SPATIAL WEB // BLENDER ***   TAP [♪ MUSIC] FOR LIVE 140 BPM SYNTH AUDIO ***   ";
 
   const PALETTE = {
     primary: "#FF1E7A",
@@ -68,8 +68,8 @@
       audioBtn.classList.toggle("active", active);
       audioBtn.setAttribute("aria-pressed", String(active));
       audioLabel.textContent = active
-        ? "[♪ CHIPTUNE: ON]"
-        : "[♪ CHIPTUNE: OFF]";
+        ? "[♪ MUSIC: ON]"
+        : "[♪ MUSIC: OFF]";
     }
 
     if (audioBtn) {
@@ -78,11 +78,22 @@
           e.preventDefault();
           e.stopPropagation();
         }
+        audioBtn.classList.remove("chiptune-pulse");
         toggleChiptune(updateAudioUI);
       };
       audioBtn.addEventListener("click", handleToggle);
       audioBtn.addEventListener("touchend", handleToggle, { passive: false });
+      audioBtn.addEventListener("animationend", () => {
+        audioBtn.classList.remove("chiptune-pulse");
+      });
       updateAudioUI(isChiptuneActive());
+
+      // Subtle 3-beat pulse 3 seconds after visiting if music is still off
+      setTimeout(() => {
+        if (!isChiptuneActive() && !document.hidden) {
+          audioBtn.classList.add("chiptune-pulse");
+        }
+      }, 3000);
     }
 
     let rCtx = rasterCanvas ? rasterCanvas.getContext("2d") : null;
@@ -286,6 +297,26 @@
     padding: 0.28rem 0.6rem;
     border-radius: 4px;
     white-space: nowrap;
+  }
+
+  .chiptune-btn.chiptune-pulse {
+    animation: chiptunePulse 0.44s ease-in-out 3;
+  }
+
+  @keyframes chiptunePulse {
+    0%,
+    100% {
+      background: var(--bg-void);
+      color: var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transform: translate(0, 0);
+    }
+    45% {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 4px 4px 0px var(--secondary);
+      transform: translate(-1px, -1px);
+    }
   }
 
   @media (min-width: 636px) {
