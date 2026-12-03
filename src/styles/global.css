@@ -34,7 +34,7 @@ body {
   margin: 0 auto;
   width: 100%;
   max-width: 80ch;
-  padding: 16px 2.5rem 6.5rem 2.5rem;
+  padding: 16px 2.5rem 4.25rem 2.5rem;
   line-height: 1.65;
   font-size: 0.96rem;
   background-color: var(--bg-void);
@@ -43,7 +43,7 @@ body {
 
 @media (max-width: 635px) {
   body {
-    padding: 16px 1.25rem calc(7.5rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+    padding: 16px 1.25rem calc(4.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
   }
 }
 
