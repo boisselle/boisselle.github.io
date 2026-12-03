@@ -1,0 +1,279 @@
+---
+---
+<div id="demoscene-chrome" transition:persist="demoscene-chrome">
+  <!-- Subtle Zine Print Scanline & Paper Vignette Overlays -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="crt-flicker" aria-hidden="true"></div>
+
+  <!-- Top Sliding Amiga Copper / Raster Color Bar -->
+  <div class="top-raster-bar" aria-hidden="true">
+    <canvas id="raster-canvas"></canvas>
+  </div>
+
+  <!-- Transient Fullscreen Character Whirlpool Canvas (active only during link navigation) -->
+  <canvas id="vortex-transition-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Bottom Demoscene Sine-Wave Scroller Banner + Chiptune Toggle -->
+  <div class="bottom-banner-wrap">
+    <div class="bottom-banner box-glow">
+      <div class="banner-tag" aria-hidden="true">╔═[BOISSELLE]═╗</div>
+      <canvas id="sine-scroller-canvas" aria-hidden="true"></canvas>
+      <button
+        id="chiptune-toggle-btn"
+        type="button"
+        class="ascii-btn chiptune-btn"
+        aria-pressed="false"
+        title="Toggle 140 BPM Chiptune Synthesizer"
+      >
+        <span id="chiptune-label">[♪ CHIPTUNE: OFF]</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { toggleChiptune, isChiptuneActive } from '../scripts/chiptune.js';
+  import { initVortexTransitions } from '../scripts/vortex-transition.js';
+
+  const SCROLLER_TEXT =
+    '   *** BOISSELLE // THOUGHTS, EXPERIMENTS & CASE STUDIES ***   CLICK ANY LINK TO LAUNCH THE CHARACTER WHIRLPOOL ***   TAP [♪ CHIPTUNE] FOR LIVE 140 BPM DUBSTEP + 80S SYNTHWAVE TRACKER AUDIO ***   SPATIAL WEB // BLENDER // MACHINE LEARNING // INTERFACE DESIGN ***   ';
+
+  const PALETTE = {
+    primary: '#FF1E7A',
+    secondary: '#00A896',
+    accent: '#FF6B00',
+    bg: '#F6F3EC',
+    ink: '#18181B'
+  };
+
+  function bootDemosceneChrome() {
+    if (window.__demosceneChromeBooted) return;
+    window.__demosceneChromeBooted = true;
+
+    const rasterCanvas = document.getElementById('raster-canvas');
+    const scrollerCanvas = document.getElementById('sine-scroller-canvas');
+    const vortexCanvas = document.getElementById('vortex-transition-canvas');
+    const audioBtn = document.getElementById('chiptune-toggle-btn');
+    const audioLabel = document.getElementById('chiptune-label');
+
+    if (vortexCanvas) {
+      initVortexTransitions(vortexCanvas);
+    }
+
+    function updateAudioUI(active) {
+      if (!audioBtn || !audioLabel) return;
+      audioBtn.classList.toggle('active', active);
+      audioBtn.setAttribute('aria-pressed', String(active));
+      audioLabel.textContent = active ? '[♪ CHIPTUNE: ON]' : '[♪ CHIPTUNE: OFF]';
+    }
+
+    if (audioBtn) {
+      const handleToggle = (e) => {
+        if (e.type === 'touchend') {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        toggleChiptune(updateAudioUI);
+      };
+      audioBtn.addEventListener('click', handleToggle);
+      audioBtn.addEventListener('touchend', handleToggle, { passive: false });
+      updateAudioUI(isChiptuneActive());
+    }
+
+    let rCtx = rasterCanvas ? rasterCanvas.getContext('2d') : null;
+    let sCtx = scrollerCanvas ? scrollerCanvas.getContext('2d') : null;
+    let rW = 800;
+    let rH = 12;
+    let sW = 600;
+    let sH = 26;
+
+    function resizeChromeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      if (rasterCanvas && rCtx) {
+        rW = Math.max(320, window.innerWidth);
+        rH = 12;
+        rasterCanvas.width = Math.floor(rW * dpr);
+        rasterCanvas.height = Math.floor(rH * dpr);
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      if (scrollerCanvas && sCtx) {
+        const rect = scrollerCanvas.getBoundingClientRect();
+        sW = Math.max(120, Math.floor(rect.width || 400));
+        sH = 26;
+        scrollerCanvas.width = Math.floor(sW * dpr);
+        scrollerCanvas.height = Math.floor(sH * dpr);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    resizeChromeCanvases();
+    window.addEventListener('resize', resizeChromeCanvases);
+    // Re-measure scroller width once fonts / layout settle
+    setTimeout(resizeChromeCanvases, 150);
+
+    const barColors = [PALETTE.primary, PALETTE.secondary, PALETTE.accent, PALETTE.ink];
+
+    function renderLoop(now) {
+      requestAnimationFrame(renderLoop);
+      if (document.hidden) return;
+
+      const time = now * 0.001;
+
+      // 1. Top Sliding Amiga Copper / Raster Bars
+      if (rCtx) {
+        rCtx.fillStyle = PALETTE.bg;
+        rCtx.fillRect(0, 0, rW, rH);
+
+        for (let i = 0; i < 8; i++) {
+          const cx = rW * 0.5 + Math.sin(time * 2.4 + i * 0.75) * (rW * 0.44);
+          const bw = 96 + Math.cos(time * 3.1 + i) * 38;
+          rCtx.fillStyle = barColors[i % barColors.length];
+          rCtx.fillRect(cx - bw * 0.5, 0, bw, rH);
+        }
+      }
+
+      // 2. Floating Bottom Sine-Wave Demoscene Scroller
+      if (sCtx) {
+        sCtx.clearRect(0, 0, sW, sH);
+
+        const charW = 9.5;
+        const scrollerOffset = (time * 92) % (SCROLLER_TEXT.length * charW);
+        const startChar = Math.floor(scrollerOffset / charW);
+        const pixelShift = scrollerOffset % charW;
+        const visibleChars = Math.ceil(sW / charW) + 2;
+
+        sCtx.font = '700 13px "Fira Code", monospace';
+        sCtx.textBaseline = 'middle';
+
+        for (let i = 0; i < visibleChars; i++) {
+          const charIdx = (startChar + i) % SCROLLER_TEXT.length;
+          const ch = SCROLLER_TEXT[charIdx];
+          if (ch === ' ') continue;
+          const x = i * charW - pixelShift;
+          const y = sH * 0.5 + Math.sin(time * 5.2 + (startChar + i) * 0.25) * 4.5;
+          const cPick = (startChar + i) % 3;
+          sCtx.fillStyle =
+            cPick === 0
+              ? PALETTE.primary
+              : cPick === 1
+                ? PALETTE.secondary
+                : PALETTE.accent;
+          sCtx.fillText(ch, x, y);
+        }
+      }
+    }
+
+    requestAnimationFrame(renderLoop);
+  }
+
+  bootDemosceneChrome();
+  document.addEventListener('astro:page-load', bootDemosceneChrome);
+</script>
+
+<style>
+  .crt-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(24, 24, 27, 0) 50%, rgba(24, 24, 27, 0.028) 50%),
+      radial-gradient(circle at center, transparent 68%, rgba(24, 24, 27, 0.085) 100%);
+    background-size: 100% 3px, 100% 100%;
+  }
+
+  .crt-flicker {
+    position: fixed;
+    inset: 0;
+    z-index: 41;
+    pointer-events: none;
+    box-shadow: inset 0 0 50px rgba(24, 24, 27, 0.06);
+    border: 3px solid var(--ink);
+  }
+
+  .top-raster-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    z-index: 45;
+    border-bottom: 2px solid var(--ink);
+    background: var(--bg-void);
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  #raster-canvas {
+    display: block;
+    width: 100%;
+    height: 12px;
+  }
+
+  #vortex-transition-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    display: none;
+  }
+
+  .bottom-banner-wrap {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    padding: 0.65rem 1rem 0.85rem;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .bottom-banner {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 82ch;
+    border-radius: 4px;
+    padding: 0.32rem 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .banner-tag {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--primary);
+    border-right: 2px solid var(--ink);
+    padding-right: 0.65rem;
+    display: none;
+  }
+
+  #sine-scroller-canvas {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+    height: 26px;
+    display: block;
+  }
+
+  .chiptune-btn {
+    flex: 0 0 auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.72rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 636px) {
+    .banner-tag {
+      display: block;
+    }
+  }
+</style>

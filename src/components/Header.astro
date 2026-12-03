@@ -1,190 +1,220 @@
-
 ---
 import Hamburger from './Hamburger.astro';
+
+const pathname = Astro.url.pathname;
+const isAbout = pathname === '/about' || pathname === '/about/';
+const isBlog = !isAbout;
 ---
 <header>
-    <div class="header-left">
-        <span class="header-title">boisselle</span> <!-- Your text on the left -->
+  <div class="header-left">
+    <a href="/" class="header-title-link">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span class="header-title">boisselle</span>
+    </a>
+  </div>
+  <nav>
+    <Hamburger />
+    <div class="overlay">
+      <ul>
+        <li><a href="/" class={isBlog ? 'active' : ''}>Blog</a></li>
+        <li><a href="/about" class={isAbout ? 'active' : ''}>About</a></li>
+      </ul>
     </div>
-    <nav>
-        <Hamburger />
-        <div class="overlay">
-            <ul>
-                <li><a href="/">Blog</a></li>
-                <li><a href="/about">About</a></li>
-            </ul>
-        </div>
-        <ul class="desktop-menu">
-            <li><a href="/">Blog</a></li>
-            <li><a href="/about">About</a></li>
-        </ul>
-    </nav>
+    <ul class="desktop-menu">
+      <li><a href="/" class={`ascii-btn${isBlog ? ' active' : ''}`}>Blog</a></li>
+      <li><a href="/about" class={`ascii-btn${isAbout ? ' active' : ''}`}>About</a></li>
+    </ul>
+  </nav>
 </header>
 
 <script>
+  import { navigate } from 'astro:transitions/client';
+
+  function bindHeaderMenu() {
     const overlay = document.querySelector('.overlay');
     const hamburger = document.querySelector('.hamburger');
     const links = document.querySelectorAll('.overlay a');
 
-    window.addEventListener('toggleMenu', (event) => {
-        overlay.classList.toggle('show', event.detail.isOpen);
-        document.body.style.overflow = event.detail.isOpen ? 'hidden' : '';
-    });
+    if (!overlay || !hamburger || overlay.dataset.bound === 'true') return;
+    overlay.dataset.bound = 'true';
 
-    links.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            overlay.classList.add('fade-out');
-            hamburger.classList.remove('active');
-            
-            setTimeout(() => {
-                overlay.classList.remove('show', 'fade-out');
-                window.location.href = link.href;
-            }, 300);
-        });
+    const onToggleMenu = (event) => {
+      overlay.classList.toggle('show', event.detail.isOpen);
+      document.body.style.overflow = event.detail.isOpen ? 'hidden' : '';
+    };
+
+    if (window.__headerToggleHandler) {
+      window.removeEventListener('toggleMenu', window.__headerToggleHandler);
+    }
+    window.__headerToggleHandler = onToggleMenu;
+    window.addEventListener('toggleMenu', onToggleMenu);
+
+    links.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        overlay.classList.add('fade-out');
+        hamburger.classList.remove('active');
+        document.body.style.overflow = '';
+
+        setTimeout(() => {
+          overlay.classList.remove('show', 'fade-out');
+          navigate(link.href);
+        }, 160);
+      });
     });
+  }
+
+  bindHeaderMenu();
+  document.addEventListener('astro:page-load', bindHeaderMenu);
 </script>
 
 <style>
-    /* header {
-        padding: 1rem;
-        background-color: #f4f4f4;
-    } */
-    header {
-        display: flex;
-        justify-content: space-between; 
-        align-items: center; 
-        /* padding: 10px; */
-        background-color: #F0D000;
-        border-bottom: 2px solid black;
-        margin-bottom: 2rem;
-        padding-top: 1.5rem;
-        padding-bottom: 1rem;
-    }
-
-    nav {
+  header {
     display: flex;
-        align-items: center;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-void);
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1rem;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-left {
+    flex: 1;
+  }
+
+  .header-title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none !important;
+  }
+
+  .status-dot {
+    width: 11px;
+    height: 11px;
+    background: var(--primary);
+    border: 2px solid var(--ink);
+    box-shadow: 2px 2px 0px var(--secondary);
+    display: inline-block;
+    animation: dotPulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); background: var(--primary); }
+    50% { transform: scale(1.18); background: var(--accent); }
+  }
+
+  .header-title {
+    font-family: 'VT323', monospace;
+    font-size: 2.25rem;
+    line-height: 1;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-shadow: 2px 2px 0px var(--primary);
+  }
+
+  .overlay {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(24, 24, 27, 0.94);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .overlay.fade-out {
+    opacity: 0;
+  }
+
+  .overlay ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  .overlay li {
+    flex: 1;
+    margin: 20px 0px;
+    text-align: center;
+  }
+
+  .overlay a {
+    flex: 1;
+    display: inline-block;
+    width: 170px;
+    color: var(--bg-void);
+    text-decoration: none;
+    font-family: 'VT323', monospace;
+    font-size: 2rem;
+    letter-spacing: 0.06em;
+    border: 3px solid var(--primary);
+    box-shadow: 4px 4px 0px var(--secondary);
+    border-radius: 4px;
+    padding: 8px 20px;
+    background-color: var(--ink);
+    transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .overlay a:hover,
+  .overlay a:active,
+  .overlay a.active {
+    color: #ffffff;
+    background-color: var(--primary);
+    transform: translate(-2px, -2px);
+  }
+
+  .desktop-menu {
+    display: none;
+  }
+
+  @media (min-width: 636px) {
+    .hamburger {
+      display: none;
     }
 
-    .header-left {
-        flex: 1; 
-    }
-
-    .header-title {
-        font-size: 1.5rem; 
-        font-weight: bold;
-        color: black; 
-    }
-    
     .overlay {
-        display: flex;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.9);
-        z-index: 999;
-        justify-content: center;
-        align-items: center;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .overlay.show {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .overlay.fade-out {
-        opacity: 0;
-    }
-
-    .overlay ul {
-        list-style-type: none;
-        padding: 0;
-    }
-
-    .inactive {
-        color: #999;
-    }
-
-    .overlay li {
-        flex: 1;
-        margin: 20px 0px;
-        text-align: center;
-    }
-
-    .overlay a {
-        flex: 1;
-        display: inline-block;
-        width: 150px;
-        color: #ffd700;
-        text-decoration: none;
-        font-size: 30px;
-        transition: color 0.3s ease;
-        border: 2px solid #ffd700;;
-        border-radius: 8px; 
-        padding: 10px 20px;
-        background-color: transparent; 
-        transition: color 0.2s ease, background-color 0.2s ease, border-radius 0.2s ease;
-        touch-action: manipulation;
-    }
-
-    .overlay a:hover {
-        color: #111;
-        background-color: #ffd700;
-    }
-
-    .overlay a:active {
-        color: #111;
-        background-color: #ffd700;
+      display: none !important;
     }
 
     .desktop-menu {
-        display: none;
+      display: flex;
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      gap: 0.85rem;
     }
 
-    @media (min-width: 636px) {
-        .hamburger {
-            display: none;
-        }
-        
-        .overlay {
-            display: none !important;
-        }
-
-        .desktop-menu {
-            display: flex;
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .desktop-menu li {
-            margin: 0 15px;
-        }
-
-        .desktop-menu a {
-            color: #333;
-            text-decoration: none;
-            /* text-underline-offset: 10px; */
-            font-size: 16px;
-            padding: 7px 14px; 
-            border: 2px solid black;
-            border-radius: 8px; 
-            background-color: transparent; 
-            transition: color 0.2s ease, background-color 0.2s ease, border-radius 0.2s ease;
-        }
-
-        .desktop-menu a:hover {
-            color: #FFD700; 
-            background-color: black; 
-
-            /* padding: 10px 10px;  */
-            /* border-radius: 8px;  */
-        }
+    .desktop-menu li {
+      margin: 0;
     }
+
+    .desktop-menu a {
+      display: inline-block;
+      text-decoration: none !important;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      padding: 6px 15px;
+      border-radius: 4px;
+    }
+  }
 </style>
