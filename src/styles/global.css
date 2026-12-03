@@ -111,14 +111,16 @@ a.ascii-btn.active:visited {
   font-weight: 700;
 }
 
-.ascii-btn:hover,
-a.ascii-btn:hover,
-a.ascii-btn.active:hover {
-  background: var(--primary);
-  color: var(--bg-void);
-  border-color: var(--ink);
-  box-shadow: 4px 4px 0px var(--secondary);
-  transform: translate(-1px, -1px);
+@media (hover: hover) and (pointer: fine) {
+  .ascii-btn:hover,
+  a.ascii-btn:hover,
+  a.ascii-btn.active:hover {
+    background: var(--primary);
+    color: var(--bg-void);
+    border-color: var(--ink);
+    box-shadow: 4px 4px 0px var(--secondary);
+    transform: translate(-1px, -1px);
+  }
 }
 
 /* Typography & Prose */

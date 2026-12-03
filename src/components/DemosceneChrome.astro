@@ -341,19 +341,21 @@
     box-shadow: 3px 3px 0px var(--secondary);
   }
 
-  .chiptune-btn:hover,
-  .chiptune-btn.active:hover {
-    background: var(--primary);
-    color: var(--bg-void);
-    border: none;
-    box-shadow: 4px 4px 0px var(--secondary);
-  }
-
   .chiptune-btn.active {
     background: var(--secondary);
     color: var(--bg-void);
     border: none;
     box-shadow: 3px 3px 0px var(--primary);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .chiptune-btn:hover,
+    .chiptune-btn.active:hover {
+      background: var(--primary);
+      color: var(--bg-void);
+      border: none;
+      box-shadow: 4px 4px 0px var(--secondary);
+    }
   }
 
   .chiptune-btn.chiptune-pulse {
