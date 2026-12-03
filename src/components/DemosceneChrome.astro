@@ -1,5 +1,6 @@
 ---
 ---
+
 <div id="demoscene-chrome" transition:persist="demoscene-chrome">
   <!-- Subtle Zine Print Scanline & Paper Vignette Overlays -->
   <div class="crt-overlay" aria-hidden="true"></div>
@@ -16,7 +17,9 @@
   <!-- Floating Bottom Demoscene Sine-Wave Scroller Banner + Chiptune Toggle -->
   <div class="bottom-banner-wrap">
     <div class="bottom-banner box-glow">
-      <div class="banner-tag" aria-hidden="true">╔═[BOISSELLE]═╗</div>
+      <div class="banner-tag" aria-hidden="true">
+        ╔═[BOISSELLE]═╗
+      </div>
       <canvas id="sine-scroller-canvas" aria-hidden="true"></canvas>
       <button
         id="chiptune-toggle-btn"
@@ -32,29 +35,29 @@
 </div>
 
 <script>
-  import { toggleChiptune, isChiptuneActive } from '../scripts/chiptune.js';
-  import { initVortexTransitions } from '../scripts/vortex-transition.js';
+  import { toggleChiptune, isChiptuneActive } from "../scripts/chiptune.js";
+  import { initVortexTransitions } from "../scripts/vortex-transition.js";
 
   const SCROLLER_TEXT =
-    '   *** BOISSELLE // THOUGHTS, EXPERIMENTS & CASE STUDIES ***   CLICK ANY LINK TO LAUNCH THE CHARACTER WHIRLPOOL ***   TAP [♪ CHIPTUNE] FOR LIVE 140 BPM DUBSTEP + 80S SYNTHWAVE TRACKER AUDIO ***   SPATIAL WEB // BLENDER // MACHINE LEARNING // INTERFACE DESIGN ***   ';
+    "   *** BOISSELLE // GRAPHICS PROGRAMMING & AGENTS ***   3D // SHADERS // GAMES // SIMULATIONS // WORLD-BUILDING ***   STABLE DIFFUSION // VLMS // SPATIAL WEB // BLENDER ***  TAP [♪ CHIPTUNE] FOR LIVE 140 BPM SYNTH AUDIO ***   ";
 
   const PALETTE = {
-    primary: '#FF1E7A',
-    secondary: '#00A896',
-    accent: '#FF6B00',
-    bg: '#F6F3EC',
-    ink: '#18181B'
+    primary: "#FF1E7A",
+    secondary: "#00A896",
+    accent: "#FF6B00",
+    bg: "#F6F3EC",
+    ink: "#18181B",
   };
 
   function bootDemosceneChrome() {
     if (window.__demosceneChromeBooted) return;
     window.__demosceneChromeBooted = true;
 
-    const rasterCanvas = document.getElementById('raster-canvas');
-    const scrollerCanvas = document.getElementById('sine-scroller-canvas');
-    const vortexCanvas = document.getElementById('vortex-transition-canvas');
-    const audioBtn = document.getElementById('chiptune-toggle-btn');
-    const audioLabel = document.getElementById('chiptune-label');
+    const rasterCanvas = document.getElementById("raster-canvas");
+    const scrollerCanvas = document.getElementById("sine-scroller-canvas");
+    const vortexCanvas = document.getElementById("vortex-transition-canvas");
+    const audioBtn = document.getElementById("chiptune-toggle-btn");
+    const audioLabel = document.getElementById("chiptune-label");
 
     if (vortexCanvas) {
       initVortexTransitions(vortexCanvas);
@@ -62,26 +65,28 @@
 
     function updateAudioUI(active) {
       if (!audioBtn || !audioLabel) return;
-      audioBtn.classList.toggle('active', active);
-      audioBtn.setAttribute('aria-pressed', String(active));
-      audioLabel.textContent = active ? '[♪ CHIPTUNE: ON]' : '[♪ CHIPTUNE: OFF]';
+      audioBtn.classList.toggle("active", active);
+      audioBtn.setAttribute("aria-pressed", String(active));
+      audioLabel.textContent = active
+        ? "[♪ CHIPTUNE: ON]"
+        : "[♪ CHIPTUNE: OFF]";
     }
 
     if (audioBtn) {
       const handleToggle = (e) => {
-        if (e.type === 'touchend') {
+        if (e.type === "touchend") {
           e.preventDefault();
           e.stopPropagation();
         }
         toggleChiptune(updateAudioUI);
       };
-      audioBtn.addEventListener('click', handleToggle);
-      audioBtn.addEventListener('touchend', handleToggle, { passive: false });
+      audioBtn.addEventListener("click", handleToggle);
+      audioBtn.addEventListener("touchend", handleToggle, { passive: false });
       updateAudioUI(isChiptuneActive());
     }
 
-    let rCtx = rasterCanvas ? rasterCanvas.getContext('2d') : null;
-    let sCtx = scrollerCanvas ? scrollerCanvas.getContext('2d') : null;
+    let rCtx = rasterCanvas ? rasterCanvas.getContext("2d") : null;
+    let sCtx = scrollerCanvas ? scrollerCanvas.getContext("2d") : null;
     let rW = 800;
     let rH = 12;
     let sW = 600;
@@ -109,11 +114,16 @@
     }
 
     resizeChromeCanvases();
-    window.addEventListener('resize', resizeChromeCanvases);
+    window.addEventListener("resize", resizeChromeCanvases);
     // Re-measure scroller width once fonts / layout settle
     setTimeout(resizeChromeCanvases, 150);
 
-    const barColors = [PALETTE.primary, PALETTE.secondary, PALETTE.accent, PALETTE.ink];
+    const barColors = [
+      PALETTE.primary,
+      PALETTE.secondary,
+      PALETTE.accent,
+      PALETTE.ink,
+    ];
 
     function renderLoop(now) {
       requestAnimationFrame(renderLoop);
@@ -145,14 +155,15 @@
         const visibleChars = Math.ceil(sW / charW) + 2;
 
         sCtx.font = '700 13px "Fira Code", monospace';
-        sCtx.textBaseline = 'middle';
+        sCtx.textBaseline = "middle";
 
         for (let i = 0; i < visibleChars; i++) {
           const charIdx = (startChar + i) % SCROLLER_TEXT.length;
           const ch = SCROLLER_TEXT[charIdx];
-          if (ch === ' ') continue;
+          if (ch === " ") continue;
           const x = i * charW - pixelShift;
-          const y = sH * 0.5 + Math.sin(time * 5.2 + (startChar + i) * 0.25) * 4.5;
+          const y =
+            sH * 0.5 + Math.sin(time * 5.2 + (startChar + i) * 0.25) * 4.5;
           const cPick = (startChar + i) % 3;
           sCtx.fillStyle =
             cPick === 0
@@ -169,7 +180,7 @@
   }
 
   bootDemosceneChrome();
-  document.addEventListener('astro:page-load', bootDemosceneChrome);
+  document.addEventListener("astro:page-load", bootDemosceneChrome);
 </script>
 
 <style>
@@ -180,8 +191,14 @@
     pointer-events: none;
     background:
       linear-gradient(rgba(24, 24, 27, 0) 50%, rgba(24, 24, 27, 0.028) 50%),
-      radial-gradient(circle at center, transparent 68%, rgba(24, 24, 27, 0.085) 100%);
-    background-size: 100% 3px, 100% 100%;
+      radial-gradient(
+        circle at center,
+        transparent 68%,
+        rgba(24, 24, 27, 0.085) 100%
+      );
+    background-size:
+      100% 3px,
+      100% 100%;
   }
 
   .crt-flicker {
@@ -244,7 +261,7 @@
   }
 
   .banner-tag {
-    font-family: 'Fira Code', monospace;
+    font-family: "Fira Code", monospace;
     font-size: 0.7rem;
     font-weight: 700;
     white-space: nowrap;
@@ -264,7 +281,7 @@
 
   .chiptune-btn {
     flex: 0 0 auto;
-    font-family: 'Fira Code', monospace;
+    font-family: "Fira Code", monospace;
     font-size: 0.72rem;
     padding: 0.28rem 0.6rem;
     border-radius: 4px;
