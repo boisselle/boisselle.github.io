@@ -43,7 +43,7 @@
 
   const PALETTE = {
     primary: "#FF1E7A",
-    secondary: "#00A896",
+    secondary: "#2563EB",
     accent: "#FF6B00",
     bg: "#F6F3EC",
     ink: "#18181B",
@@ -178,10 +178,10 @@
           const cPick = (startChar + i) % 3;
           sCtx.fillStyle =
             cPick === 0
-              ? PALETTE.primary
+              ? "#FF2E88"
               : cPick === 1
-                ? PALETTE.secondary
-                : PALETTE.accent;
+                ? "#4F8BFF"
+                : "#FF7A1A";
           sCtx.fillText(ch, x, y);
         }
       }
@@ -265,10 +265,16 @@
     width: 100%;
     max-width: 82ch;
     border-radius: 4px;
-    padding: 0.32rem 0.65rem;
+    padding: 0.36rem 0.65rem;
     display: flex;
     align-items: center;
     gap: 0.65rem;
+    background: var(--ink);
+    color: var(--bg-void);
+    border: 2.5px solid var(--ink);
+    box-shadow:
+      5px 5px 0px var(--primary),
+      inset 0 0 0 1px rgba(246, 243, 236, 0.16);
   }
 
   .banner-tag {
@@ -276,8 +282,8 @@
     font-size: 0.7rem;
     font-weight: 700;
     white-space: nowrap;
-    color: var(--primary);
-    border-right: 2px solid var(--ink);
+    color: #ff2e88;
+    border-right: 2px solid rgba(246, 243, 236, 0.28);
     padding-right: 0.65rem;
     display: none;
   }
@@ -294,9 +300,27 @@
     flex: 0 0 auto;
     font-family: "Fira Code", monospace;
     font-size: 0.72rem;
-    padding: 0.28rem 0.6rem;
+    padding: 0.36rem 0.7rem;
     border-radius: 4px;
     white-space: nowrap;
+    background: var(--bg-void);
+    color: var(--ink);
+    border: none;
+    box-shadow: 3px 3px 0px var(--secondary);
+  }
+
+  .chiptune-btn:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    box-shadow: 4px 4px 0px var(--secondary);
+  }
+
+  .chiptune-btn.active {
+    background: var(--secondary);
+    color: #ffffff;
+    border: none;
+    box-shadow: 3px 3px 0px var(--primary);
   }
 
   .chiptune-btn.chiptune-pulse {
@@ -308,13 +332,13 @@
     100% {
       background: var(--bg-void);
       color: var(--ink);
-      box-shadow: 3px 3px 0px var(--ink);
+      box-shadow: 3px 3px 0px var(--secondary);
       transform: translate(0, 0);
     }
     45% {
       background: var(--primary);
       color: #ffffff;
-      box-shadow: 4px 4px 0px var(--secondary);
+      box-shadow: 4px 4px 0px var(--accent);
       transform: translate(-1px, -1px);
     }
   }

@@ -1,6 +1,6 @@
 :root {
   --primary: #FF1E7A;
-  --secondary: #00A896;
+  --secondary: #2563EB;
   --accent: #FF6B00;
   --bg-void: #F6F3EC;
   --panel-bg: #EAE4D7;
@@ -8,7 +8,7 @@
   --ink: #18181B;
   --ink-muted: #3F3F46;
   --glow: rgba(255, 30, 122, 0.25);
-  --glow-strong: rgba(0, 168, 150, 0.45);
+  --glow-strong: rgba(37, 99, 235, 0.45);
 }
 
 /* Disable default ViewTransitions fade so the Character Whirlpool owns the transition */

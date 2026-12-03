@@ -8,7 +8,7 @@
 
 import { playVortexSwoosh, setChiptuneWarpBoost } from './chiptune.js';
 
-const ACCENT_COLORS = ['#FF1E7A', '#00A896', '#FF6B00', '#18181B'];
+const ACCENT_COLORS = ['#FF1E7A', '#2563EB', '#FF6B00', '#18181B'];
 const CORE_GLYPHS = ['0', '1', '#', '@', '%', '&', '*', '+', '=', '~', '^', '░', '▒', '▓', '█'];
 
 const SWIRL_OUT_MS = 440;
