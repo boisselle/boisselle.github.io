@@ -137,11 +137,14 @@ function extractVisibleCharacters() {
     const len = text.length;
 
     for (let i = 0; i < len; i++) {
-      const ch = text[i];
-      if (ch <= ' ' || ch === '\u00a0') continue;
+      const code = text.charCodeAt(i);
+      const step = code >= 0xd800 && code <= 0xdbff && i + 1 < len ? 2 : 1;
+      const ch = text.slice(i, i + step);
+      if (step === 1 && (ch <= ' ' || ch === '\u00a0')) continue;
 
       range.setStart(node, i);
-      range.setEnd(node, i + 1);
+      range.setEnd(node, i + step);
+      i += step - 1;
       const rect = range.getBoundingClientRect();
       if (
         rect.width <= 0 ||

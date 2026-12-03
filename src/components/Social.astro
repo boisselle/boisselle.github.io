@@ -24,6 +24,45 @@ import githubLogoHover from '../assets/images/github-yellow.png';
     gap: 0.65rem;
     align-items: center;
   }
+
+  .mobile-made-tag {
+    margin-top: 1.1rem;
+    width: calc(96px + 0.65rem);
+    padding-left: 5px;
+    font-family: "Fira Code", monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--ink);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  .mobile-made-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    line-height: 1.2;
+  }
+
+  .mobile-crystal-ball {
+    font-size: 1.4rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (min-width: 636px) {
+    .mobile-made-tag {
+      display: none;
+    }
+  }
 </style>
 
 <div class="social-block">
@@ -41,5 +80,12 @@ import githubLogoHover from '../assets/images/github-yellow.png';
       alt="Github Logo"
       link="https://github.com/boisselle"
     />
+  </div>
+  <div class="mobile-made-tag" aria-label="made with crystal ball in sf">
+    <div class="mobile-made-lines">
+      <span>made with</span>
+      <span>in sf</span>
+    </div>
+    <span class="mobile-crystal-ball" aria-hidden="true">🔮</span>
   </div>
 </div>
