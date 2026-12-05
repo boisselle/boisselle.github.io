@@ -41,7 +41,10 @@
 
 <script>
   import { toggleChiptune, isChiptuneActive } from "../scripts/chiptune.js";
-  import { initVortexTransitions } from "../scripts/vortex-transition.js";
+  import {
+    initVortexTransitions,
+    isVortexTransitionActive,
+  } from "../scripts/vortex-transition.js";
 
   const SCROLLER_TEXT =
     "   *** BOISSELLE // GRAPHICS PROGRAMMING & AGENTS ***   3D // SHADERS // GAMES // SIMULATIONS // WORLD-BUILDING ***   STABLE DIFFUSION // VLMS // SPATIAL WEB // BLENDER ***   TAP [♪ MUSIC] FOR LIVE 140 BPM SYNTH AUDIO ***   ";
@@ -117,6 +120,10 @@
         rasterCanvas.width = Math.floor(rW * dpr);
         rasterCanvas.height = Math.floor(rH * dpr);
         rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!isVortexTransitionActive()) {
+          rCtx.fillStyle = PALETTE.ink;
+          rCtx.fillRect(0, 0, rW, rH);
+        }
       }
 
       if (scrollerCanvas && sCtx) {
@@ -136,10 +143,11 @@
 
     const barColors = [
       PALETTE.primary,
-      PALETTE.secondary,
+      "#4F8BFF",
       PALETTE.accent,
-      PALETTE.ink,
+      "#F5E100",
     ];
+    let rasterWasActive = false;
 
     function renderLoop(now) {
       requestAnimationFrame(renderLoop);
@@ -147,16 +155,24 @@
 
       const time = now * 0.001;
 
-      // 1. Top Sliding Amiga Copper / Raster Bars
+      // 1. Top Copper / Raster Bar: solid charcoal at rest, 10x turbo-loader during whirlpool transition
       if (rCtx) {
-        rCtx.fillStyle = PALETTE.bg;
-        rCtx.fillRect(0, 0, rW, rH);
+        const loading = isVortexTransitionActive();
+        if (loading) {
+          rasterWasActive = true;
+          rCtx.fillStyle = PALETTE.ink;
+          rCtx.fillRect(0, 0, rW, rH);
 
-        for (let i = 0; i < 8; i++) {
-          const cx = rW * 0.5 + Math.sin(time * 2.4 + i * 0.75) * (rW * 0.44);
-          const bw = 96 + Math.cos(time * 3.1 + i) * 38;
-          rCtx.fillStyle = barColors[i % barColors.length];
-          rCtx.fillRect(cx - bw * 0.5, 0, bw, rH);
+          for (let i = 0; i < 8; i++) {
+            const cx = rW * 0.5 + Math.sin(time * 24.0 + i * 0.75) * (rW * 0.44);
+            const bw = 96 + Math.cos(time * 31.0 + i) * 38;
+            rCtx.fillStyle = barColors[i % barColors.length];
+            rCtx.fillRect(cx - bw * 0.5, 0, bw, rH);
+          }
+        } else if (rasterWasActive) {
+          rasterWasActive = false;
+          rCtx.fillStyle = PALETTE.ink;
+          rCtx.fillRect(0, 0, rW, rH);
         }
       }
 
@@ -234,7 +250,7 @@
     height: 14px;
     z-index: 45;
     border-bottom: 2px solid var(--ink);
-    background: var(--bg-void);
+    background: var(--ink);
     pointer-events: none;
     overflow: hidden;
   }

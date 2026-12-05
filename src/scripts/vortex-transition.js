@@ -464,6 +464,10 @@ function startSwirlIn() {
   });
 }
 
+export function isVortexTransitionActive() {
+  return transitionActive;
+}
+
 export function initVortexTransitions(canvasEl) {
   if (window.__vortexTransitionsInit) return;
   window.__vortexTransitionsInit = true;
